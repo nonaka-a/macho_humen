@@ -1,0 +1,172 @@
+body {
+    background-color: #333;
+    color: #eee;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+h1, h2 {
+    color: #ffaf42;
+    text-align: center;
+}
+.hidden {
+    display: none !important;
+}
+
+/* メインメニュー */
+#main-menu {
+    text-align: center;
+}
+/* ▼▼▼ 変更 ▼▼▼ */
+#main-menu p {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+#btn-select-music {
+    width: auto;
+    max-width: none;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    margin: 0;
+}
+/* ▲▲▲ 変更 ▲▲▲ */
+#main-menu button {
+    display: block;
+    width: 80%;
+    max-width: 300px;
+    margin: 15px auto;
+    padding: 15px;
+    font-size: 1.2rem;
+}
+
+/* ボタン共通スタイル */
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+button:hover {
+    background-color: #0056b3;
+}
+button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+/* レコーディングモード */
+#recording-mode {
+    text-align: center;
+}
+#current-time-display {
+    font-size: 2rem;
+    color: #ffc107;
+}
+
+/* プレビューモード */
+#preview-canvas {
+    width: 100%;
+    background-color: #9b8fae;
+    border: 2px solid #554a66;
+    aspect-ratio: 16 / 9;
+}
+
+/* 編集モード */
+#edit-mode {
+    width: 100%;
+}
+.edit-controls {
+    background-color: #444;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+.edit-controls span {
+    font-family: monospace;
+}
+#zoom-slider {
+    vertical-align: middle;
+}
+.add-note-fieldset {
+    border: 1px solid #777;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+
+/* タイムライン操作ボタン */
+.timeline-controls {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.timeline-controls button {
+    margin: 0 5px;
+}
+
+/* Canvasコンテナ */
+#edit-canvas-container {
+    width: 100%;
+    border: 1px solid #777;
+    background-color: #2a2a2a;
+    margin-bottom: 10px;
+}
+#edit-canvas {
+    display: block;
+    width: 100%;
+}
+
+/* 書き出しモード */
+#export-textarea {
+    width: 100%;
+    height: 400px;
+    font-family: monospace;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #555;
+}
+
+.export-variable-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+    font-family: monospace;
+    font-size: 1.1rem;
+}
+
+.export-variable-line input[type="text"] {
+    width: 200px;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: 1px solid #555;
+    padding: 5px;
+    font-family: monospace;
+    font-size: 1.1rem;
+}
+
+.bpm-controls fieldset {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.bpm-controls label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
