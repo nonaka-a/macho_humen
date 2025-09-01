@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>譜面作成ツール</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="humen.css">
+</head>
+<body>
+    <div class="container">
+        <h1>譜面作成ツール for マッチョでチェケラッチョ</h1>
+
+        <!-- ... (メインメニューから編集モードまでは変更なし) ... -->
+        <div id="main-menu" class="mode-screen">
+            <p>
+                使用する音楽: <strong id="current-music-file">未選択</strong>
+                <button id="btn-select-music">音楽ファイルを選択</button>
+            </p>
+            <p>現在の譜面には <strong id="note-count">0</strong> 件のノーツがあります。</p>
+            <button id="btn-create" disabled>新規譜面作成 (レコーディング)</button>
+            <button id="btn-load">譜面読み込み</button>
+            <button id="btn-edit" disabled>譜面編集</button>
+            <button id="btn-preview" disabled>プレビュー</button>
+            <button id="btn-export" disabled>書き出し</button>
+        </div>
+
+        <div id="recording-mode" class="mode-screen hidden">
+            <h2>レコーディング中...</h2>
+            <p>矢印キーやスペースキーを押してノーツを記録してください。</p>
+            <p>現在の再生時間: <span id="current-time-display">0.00</span> 秒</p>
+            <button id="btn-stop-recording">レコーディング停止</button>
+        </div>
+
+        <div id="preview-mode" class="mode-screen hidden">
+            <h2>プレビュー</h2>
+            <canvas id="preview-canvas"></canvas>
+            <button id="btn-stop-preview">プレビュー停止</button>
+        </div>
+
+        <div id="edit-mode" class="mode-screen hidden">
+            <h2>譜面編集</h2>
+            <div class="edit-controls">
+                <button id="btn-edit-play-pause">再生/一時停止</button>
+                <span>Time: <span id="edit-current-time">0.00</span>s</span>
+                <span>Zoom: <input type="range" id="zoom-slider" min="50" max="500" value="100"></span>
+               <span>Player Offset: <input type="range" id="offset-slider" min="2.0" max="6.0" step="0.01" value="4.00">
+      <span id="offset-value">4.00</span>s
+</span>
+                </span>
+                <span>再生ヘッド補正: <input type="range" id="visual-offset-slider" min="0.0" max="0.5" step="0.01" value="0.2">
+                      <span id="visual-offset-value">0.20</span>s
+                </span>
+            </div>
+            <div class="edit-controls bpm-controls">
+                <fieldset class="add-note-fieldset">
+                    <legend>BPMとグリッド</legend>
+                    <label>BPM: <input type="number" id="bpm-input" value="120" step="0.1" style="width: 60px;"></label>
+                    <label>Offset(s): <input type="number" id="offset-input" value="0.0" step="0.01" style="width: 60px;"></label>
+                    <label><input type="checkbox" id="show-grid-toggle" checked> BPMグリッド</label>
+                    <label><input type="checkbox" id="show-seconds-grid-toggle" checked> 秒数グリッド</label>
+                </fieldset>
+            </div>
+            <div class="timeline-controls">
+                <button id="btn-skip-b10"><< 10s</button>
+                <button id="btn-skip-b1">< 1s</button>
+                <button id="btn-skip-f1">1s ></button>
+                <button id="btn-skip-f10">10s >></button>
+            </div>
+            <div id="edit-canvas-container">
+                <canvas id="edit-canvas"></canvas>
+            </div>
+            <div class="edit-controls">
+                <fieldset class="add-note-fieldset">
+                    <legend>ノーツ追加</legend>
+                    <select id="add-note-type">
+                        <option value="ArrowLeft">左</option>
+                        <option value="ArrowUp">上</option>
+                        <option value="ArrowRight">右</option>
+                        <option value="ArrowDown">下</option>
+                        <option value=" ">ポーズ</option>
+                    </select>
+                    <button id="btn-add-note">追加</button>
+                </fieldset>
+                <button id="btn-back-to-menu-from-edit">メニューに戻る</button>
+            </div>
+        </div>
+
+        <!-- 書き出しモード -->
+        <div id="export-mode" class="mode-screen hidden">
+            <h2>譜面データ書き出し</h2>
+            <p>以下のテキストをコピーして、`chart.js`に貼り付けてください。</p>
+            
+            <!-- ▼▼▼ ここを修正 ▼▼▼ -->
+            <div class="export-variable-line">
+                <label for="export-variable-name">const</label>
+                <input type="text" id="export-variable-name" value="manualChart">
+                <span>=</span>
+            </div>
+            <!-- ▲▲▲ 修正ここまで ▲▲▲ -->
+            
+            <textarea id="export-textarea" readonly></textarea>
+            <button id="btn-back-to-menu-from-export">メニューに戻る</button>
+        </div>
+
+
+    </div>
+
+    <input type="file" id="music-importer" class="hidden" accept="audio/*">
+    <input type="file" id="file-importer" class="hidden" accept=".js, .txt">
+
+    <script src="humen.js"></script>
+</body>
+</html>
